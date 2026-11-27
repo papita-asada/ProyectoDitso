@@ -4,6 +4,11 @@
  */
 package ucr.ac.cr.proyecto.vista;
 
+import java.awt.Graphics;
+import java.awt.Image;
+import javax.swing.ImageIcon;
+import javax.swing.JPanel;
+
 /**
  *
  * @author danie
@@ -14,8 +19,10 @@ public class MainFrame extends javax.swing.JFrame {
      * Creates new form MainFrame
      */
     public MainFrame() {
+        
         initComponents();
     }
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -34,7 +41,7 @@ public class MainFrame extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        getContentPane().add(mainMenu1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 40, -1, -1));
+        getContentPane().add(mainMenu1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
         getContentPane().add(page1, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 40, -1, -1));
         getContentPane().add(quiz1, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 20, -1, -1));
         getContentPane().add(trueOrFalse1, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 180, -1, -1));
@@ -73,6 +80,7 @@ public class MainFrame extends javax.swing.JFrame {
     quiz1.setVisible(false);
     trueOrFalse1.setVisible(false);
     historyOrder1.setVisible(false);
+    repaint(); // redibuja toda la ventana (fondo del menú)
     }
     
 

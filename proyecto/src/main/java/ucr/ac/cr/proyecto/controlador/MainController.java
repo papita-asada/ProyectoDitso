@@ -4,6 +4,8 @@
  */
 package ucr.ac.cr.proyecto.controlador;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import ucr.ac.cr.proyecto.vista.MainFrame;
 import ucr.ac.cr.proyecto.controlador.BookController;
 import ucr.ac.cr.proyecto.controlador.QuestionsController;
@@ -13,7 +15,7 @@ import ucr.ac.cr.proyecto.modelo.Data;
  *
  * @author danie
  */
-public class MainController {
+public class MainController implements ActionListener {
 
     MainFrame mainFrame;
     QuestionsController questionsController;
@@ -30,16 +32,29 @@ public class MainController {
         mainFrame.setVisible(true);
         mainFrame.allInvisible();
         mainFrame.getMainMenu1().setVisible(true);
-        mainFrame.getMainMenu1().getBtnBook().addActionListener(e -> showBook());
-        mainFrame.getMainMenu1().getBtnQuiz().addActionListener(e -> showQuiz());
-        mainFrame.getMainMenu1().getBtnTrueFalse().addActionListener(e -> showTrueOrFalse());
-        mainFrame.getMainMenu1().getBtnHistory().addActionListener(e -> showHistory());
+        mainFrame.getMainMenu1().getBtnBook().addActionListener(this);
+        mainFrame.getMainMenu1().getBtnQuiz().addActionListener(this);
+        mainFrame.getMainMenu1().getBtnTrueFalse().addActionListener(this);
+        mainFrame.getMainMenu1().getBtnHistory().addActionListener(this);
         data = new Data();
 
         questionsController = new QuestionsController(this);
         bookController = new BookController(this);
         historyController = new HistoryController(this);
 
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource() == mainFrame.getMainMenu1().getBtnBook()) {
+            showBook();
+        } else if (e.getSource() == mainFrame.getMainMenu1().getBtnQuiz()) {
+            showQuiz();
+        } else if (e.getSource() == mainFrame.getMainMenu1().getBtnTrueFalse()) {
+            showTrueOrFalse();
+        } else if (e.getSource() == mainFrame.getMainMenu1().getBtnHistory()) {
+            showHistory();
+        }
     }
 
     public void showBook() {

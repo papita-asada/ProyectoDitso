@@ -17,6 +17,7 @@ public class MainMenu extends javax.swing.JPanel {
      */
     public MainMenu() {
         initComponents();
+        setOpaque(false); // transparente: deja ver la imagen de fondo de la ventana
     }
 
     public JButton getBtnBook() {
@@ -48,44 +49,24 @@ public class MainMenu extends javax.swing.JPanel {
         btnHistory = new javax.swing.JButton();
         btnTrueFalse = new javax.swing.JButton();
         btnBook = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+
+        setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         btnQuiz.setText("Quiz");
+        add(btnQuiz, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 360, -1, -1));
 
         btnHistory.setText("Ordenar Historia");
+        add(btnHistory, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 360, -1, -1));
 
         btnTrueFalse.setText("Verdadero o Falso");
+        add(btnTrueFalse, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 360, -1, -1));
 
         btnBook.setText("Adentrarse en la historia");
+        add(btnBook, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 90, -1, -1));
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(273, 273, 273)
-                .addComponent(btnBook)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(layout.createSequentialGroup()
-                .addGap(98, 98, 98)
-                .addComponent(btnQuiz)
-                .addGap(119, 119, 119)
-                .addComponent(btnHistory)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 105, Short.MAX_VALUE)
-                .addComponent(btnTrueFalse)
-                .addGap(72, 72, 72))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(186, Short.MAX_VALUE)
-                .addComponent(btnBook)
-                .addGap(138, 138, 138)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnQuiz)
-                    .addComponent(btnHistory)
-                    .addComponent(btnTrueFalse))
-                .addGap(58, 58, 58))
-        );
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/fondo.jpg"))); // NOI18N
+        add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
     }// </editor-fold>//GEN-END:initComponents
 
 
@@ -94,5 +75,6 @@ public class MainMenu extends javax.swing.JPanel {
     private javax.swing.JButton btnHistory;
     private javax.swing.JButton btnQuiz;
     private javax.swing.JButton btnTrueFalse;
+    private javax.swing.JLabel jLabel1;
     // End of variables declaration//GEN-END:variables
 }

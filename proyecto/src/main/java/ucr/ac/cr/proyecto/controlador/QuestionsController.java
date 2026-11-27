@@ -1,5 +1,7 @@
 package ucr.ac.cr.proyecto.controlador;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import javax.swing.JOptionPane;
 import ucr.ac.cr.proyecto.modelo.Data;
 import ucr.ac.cr.proyecto.modelo.QuizQuestion;
@@ -11,10 +13,12 @@ import ucr.ac.cr.proyecto.vista.TrueOrFalse;
  *
  * @author danie
  */
-public class QuestionsController {
+public class QuestionsController implements ActionListener {
 
     private MainController mainController;
     private Data data;
+    private Quiz quiz;
+    private TrueOrFalse trueOrFalse;
 
     private int currentQuiz = 0;
     private int quizScore = 0;
@@ -25,17 +29,38 @@ public class QuestionsController {
          this.mainController = mainController;
          data = mainController.getData();
         
-        Quiz quiz = mainController.getMainFrame().getQuiz1();
-        quiz.getBtnOptionA().addActionListener(e -> answerQuiz("A"));
-        quiz.getBtnOptionB().addActionListener(e -> answerQuiz("B"));
-        quiz.getBtnOptionC().addActionListener(e -> answerQuiz("C"));
-        quiz.getBtnOptionD().addActionListener(e -> answerQuiz("D"));
-        quiz.getBtnMenu().addActionListener(e -> mainController.showMenu());
+        quiz = mainController.getMainFrame().getQuiz1();
+        quiz.getBtnOptionA().addActionListener(this);
+        quiz.getBtnOptionB().addActionListener(this);
+        quiz.getBtnOptionC().addActionListener(this);
+        quiz.getBtnOptionD().addActionListener(this);
+        quiz.getBtnMenu().addActionListener(this);
 
-        TrueOrFalse trueOrFalse = mainController.getMainFrame().getTrueOrFalse1();
-        trueOrFalse.getBtnTrue().addActionListener(e -> answerTrueOrFalse(true));
-        trueOrFalse.getBtnFalse().addActionListener(e -> answerTrueOrFalse(false));
-        trueOrFalse.getBtnMenu().addActionListener(e -> mainController.showMenu());
+        trueOrFalse = mainController.getMainFrame().getTrueOrFalse1();
+        trueOrFalse.getBtnTrue().addActionListener(this);
+        trueOrFalse.getBtnFalse().addActionListener(this);
+        trueOrFalse.getBtnMenu().addActionListener(this);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource() == quiz.getBtnOptionA()) {
+            answerQuiz("A");
+        } else if (e.getSource() == quiz.getBtnOptionB()) {
+            answerQuiz("B");
+        } else if (e.getSource() == quiz.getBtnOptionC()) {
+            answerQuiz("C");
+        } else if (e.getSource() == quiz.getBtnOptionD()) {
+            answerQuiz("D");
+        } else if (e.getSource() == quiz.getBtnMenu()) {
+            mainController.showMenu();
+        } else if (e.getSource() == trueOrFalse.getBtnTrue()) {
+            answerTrueOrFalse(true);
+        } else if (e.getSource() == trueOrFalse.getBtnFalse()) {
+            answerTrueOrFalse(false);
+        } else if (e.getSource() == trueOrFalse.getBtnMenu()) {
+            mainController.showMenu();
+        }
     }
 
     public void startQuiz() {
